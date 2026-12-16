@@ -54,3 +54,8 @@ async def create_indexes(db: AsyncIOMotorDatabase) -> None:
     await db.revokedTokens.create_index("expiresAt", expireAfterSeconds=0)
 
     await db.auditLogs.create_index([("createdAt", -1)])
+
+    await db.orders.create_index("userId")
+    await db.orders.create_index("bookId")
+    await db.orders.create_index("status")
+    await db.orders.create_index([("createdAt", -1)])
